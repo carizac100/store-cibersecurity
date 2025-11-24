@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: tienda-db
+    restart: always
+    environment:
+      POSTGRES_USER: tienda_user
+      POSTGRES_PASSWORD: tienda_pass
+      POSTGRES_DB: tienda_db
+    ports:
+      - "5433:5432"
+    volumes:
+      # Datos persistentes de Postgres
+      - db_data:/var/lib/postgresql/data
+      # Tu esquema se ejecuta automáticamente al iniciar el contenedor
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  db_data:
